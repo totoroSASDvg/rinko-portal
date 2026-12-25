@@ -2,7 +2,8 @@ import initial from './initial.js';
 const origin='https://totorosasdvg.github.io';
 const maxBytes=1500000;
 function res(data,status=200){return Response.json(data,{status,headers:{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, PUT, OPTIONS','Access-Control-Allow-Headers':'Content-Type, Authorization','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin'}})}
-async function auth(req,env){const provided=req.headers.get('Authorization')||'',secret=env.ADMIN_SECRET;if(typeof secret!=='string'||secret.length<24||provided.length>1000||!provided.startsWith('Bearer '))return false;const a=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(provided.slice(7))),b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret));let diff=0;const x=new Uint8Array(a),y=new Uint8Array(b);for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0}
+function secretStatus(env){return typeof env.ADMIN_SECRET!=='string'||!env.ADMIN_SECRET?'missing':env.ADMIN_SECRET.length<24?'too-short':'ready'}
+async function auth(req,env){const header=req.headers.get('Authorization')||'',secret=env.ADMIN_SECRET;if(secretStatus(env)!=='ready'||header.length>2048)return false;let provided;try{if(header.startsWith('PortalKey ')){provided=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(header.slice(10)),c=>c.charCodeAt(0)))}else if(header.startsWith('Bearer ')){provided=header.slice(7)}else return false}catch{return false}const a=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(provided)),b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(secret));let diff=0;const x=new Uint8Array(a),y=new Uint8Array(b);for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0}
 function url(s){if(s==='music.html')return true;try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password}catch{return false}}
 function valid(c){return c&&typeof c.id==='string'&&/^[a-zA-Z0-9-]{1,120}$/.test(c.id)&&typeof c.name==='string'&&c.name.trim()&&c.name.length<=120&&typeof c.url==='string'&&c.url.length<=2048&&url(c.url)&&typeof c.category==='string'&&c.category.trim()&&c.category.length<=40&&typeof c.favorite==='boolean'&&['公開','限制存取','未確認'].includes(c.access)&&typeof c.image==='string'&&(c.image===''||c.image.length<=150000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.image)||c.image.length<=3000&&c.image.startsWith('https://')&&url(c.image))}
 let initialized;
@@ -12,8 +13,8 @@ export default {async fetch(req,env){
  const path=new URL(req.url).pathname,method=req.method;
  if(req.headers.has('Origin')&&req.headers.get('Origin')!==origin)return res({error:'來源不允許'},403);
  if(method==='OPTIONS')return res({ok:true});
- if(path==='/'&&method==='GET')return res({service:'Rinko Portal',status:'ready'});
- if(path==='/auth'&&method==='POST')return await auth(req,env)?res({ok:true}):res({error:'管理密鑰錯誤或尚未設定'},403);
+ if(path==='/'&&method==='GET')return res({service:'Rinko Portal',status:'ready',adminStatus:secretStatus(env)});
+ if(path==='/auth'&&method==='POST'){const status=secretStatus(env);if(status!=='ready')return res({error:status==='too-short'?'Cloudflare 的站長密鑰不足 24 字元，請重新設定後部署。':'Cloudflare 尚未設定站長密鑰，請先設定後部署。'},503);return await auth(req,env)?res({ok:true}):res({error:'密碼不符，請確認與 Cloudflare 設定完全相同。'},403)}
  if(path==='/cards'&&method==='PUT'&&!await auth(req,env))return res({error:'只有站長可以修改'},403);
  try{
  await init(env.DB);
