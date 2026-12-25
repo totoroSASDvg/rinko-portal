@@ -1,0 +1,8 @@
+{
+ "name": "rinko-portal-api",
+ "main": "worker.js",
+ "compatibility_date": "2026-12-25",
+ "workers_dev": true,
+ "keep_vars": true,
+ "d1_databases": [{"binding":"DB"}]
+}
