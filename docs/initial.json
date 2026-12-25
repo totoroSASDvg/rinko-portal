@@ -1,5 +1,14 @@
 [
   {
+    "id": "rinko-books",
+    "name": "Rinko 的選書與比價書架",
+    "url": "https://rinko-books.totoro826.chatgpt.site",
+    "category": "閱讀學習",
+    "image": "",
+    "access": "限制存取",
+    "favorite": false
+  },
+  {
     "id": "rinko-radio",
     "name": "聽浪 Radio",
     "url": "https://rinko-radio.totoro826.chatgpt.site",
@@ -18,6 +27,15 @@
     "favorite": false
   },
   {
+    "id": "rinko-english-speaking-lab",
+    "name": "Rinko 英文口說練習室",
+    "url": "https://rinko-english-speaking-lab.totoro826.chatgpt.site",
+    "category": "閱讀學習",
+    "image": "",
+    "access": "限制存取",
+    "favorite": false
+  },
+  {
     "id": "rinko-travel-planner",
     "name": "旅伴手帳",
     "url": "https://rinko-travel-planner.totoro826.chatgpt.site",
@@ -27,12 +45,48 @@
     "favorite": false
   },
   {
+    "id": "okinawa-trip-ledger-2026",
+    "name": "沖繩旅後實績與資料清理站",
+    "url": "https://okinawa-trip-ledger-2026.totoro826.chatgpt.site",
+    "category": "旅遊",
+    "image": "",
+    "access": "限制存取",
+    "favorite": false
+  },
+  {
+    "id": "rinko-shift-schedule-2026",
+    "name": "我的輪班表",
+    "url": "https://rinko-shift-schedule-2026.totoro826.chatgpt.site",
+    "category": "生活管理",
+    "image": "",
+    "access": "公開",
+    "favorite": false
+  },
+  {
+    "id": "tpe-fare-radar",
+    "name": "便宜機票雷達",
+    "url": "https://tpe-fare-radar.totoro826.chatgpt.site",
+    "category": "旅遊",
+    "image": "",
+    "access": "限制存取",
+    "favorite": false
+  },
+  {
     "id": "family-drink-order-rinko",
     "name": "家人飲料點餐",
     "url": "https://family-drink-order-rinko.totoro826.chatgpt.site",
     "category": "生活管理",
     "image": "",
     "access": "公開",
+    "favorite": false
+  },
+  {
+    "id": "lin-personal-research-desk",
+    "name": "Lin 個人資料中心",
+    "url": "https://lin-personal-research-desk.totoro826.chatgpt.site",
+    "category": "投資研究",
+    "image": "",
+    "access": "限制存取",
     "favorite": false
   },
   {
