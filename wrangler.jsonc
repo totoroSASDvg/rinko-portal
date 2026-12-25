@@ -4,5 +4,5 @@
  "compatibility_date": "2026-12-25",
  "workers_dev": true,
  "keep_vars": true,
- "d1_databases": [{"binding":"DB"}]
+ "d1_databases": [{"binding":"DB","database_name":"rinko-portal-api-db","database_id":"ce3ec036-8e60-4f7b-9881-a27d2b7767bb"}]
 }
