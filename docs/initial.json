@@ -1,0 +1,47 @@
+[
+  {
+    "id": "rinko-radio",
+    "name": "聽浪 Radio",
+    "url": "https://rinko-radio.totoro826.chatgpt.site",
+    "category": "音樂娛樂",
+    "image": "",
+    "access": "公開",
+    "favorite": false
+  },
+  {
+    "id": "uk-us-music",
+    "name": "英美音樂排行榜",
+    "url": "music.html",
+    "category": "音樂娛樂",
+    "image": "",
+    "access": "公開",
+    "favorite": false
+  },
+  {
+    "id": "rinko-travel-planner",
+    "name": "旅伴手帳",
+    "url": "https://rinko-travel-planner.totoro826.chatgpt.site",
+    "category": "旅遊",
+    "image": "",
+    "access": "公開",
+    "favorite": false
+  },
+  {
+    "id": "family-drink-order-rinko",
+    "name": "家人飲料點餐",
+    "url": "https://family-drink-order-rinko.totoro826.chatgpt.site",
+    "category": "生活管理",
+    "image": "",
+    "access": "公開",
+    "favorite": false
+  },
+  {
+    "id": "family-shopping-manager",
+    "name": "家用代購管家",
+    "url": "https://family-shopping-manager.totoro826.chatgpt.site",
+    "category": "生活管理",
+    "image": "",
+    "access": "公開",
+    "favorite": false
+  }
+]
